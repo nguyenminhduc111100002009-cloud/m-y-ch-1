@@ -8,15 +8,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Giai nen zip
+        run: unzip -q X-0_3_7-fixed.zip
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - run: gradle assembleDebug --no-daemon
+
+      - name: Build debug APK
+        working-directory: handcontrol-0.3.7
+        run: gradle assembleDebug --no-daemon
+
       - uses: actions/upload-artifact@v4
         with:
           name: X-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: handcontrol-0.3.7/app/build/outputs/apk/debug/*.apk
